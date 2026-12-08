@@ -21,18 +21,15 @@
             </div>
             
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- ปุ่มจัดการระบบ (เฉพาะ Admin และ Staff) -->
                 <button id="btn-admin-panel" onclick="toggleAdminModal()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-3 py-2 rounded-lg transition">
                     ⚙️ จัดการร้านค้า
                 </button>
 
-                <!-- ปุ่มตะกร้าสินค้า -->
                 <button onclick="toggleCart()" class="relative bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-3 sm:px-4 py-2 rounded-lg transition flex items-center gap-2 text-sm">
                     <span>ตะกร้า</span>
                     <span id="cart-count" class="bg-slate-900 text-white text-xs rounded-full px-2 py-0.5">0</span>
                 </button>
 
-                <!-- ปุ่มเข้าสู่ระบบ / สมัครสมาชิก / ออกจากระบบ -->
                 <div id="guest-actions" class="flex items-center gap-2">
                     <button onclick="openAuthModal('login')" class="border border-gray-500 hover:border-white text-white text-sm font-medium px-3 py-2 rounded-lg transition">
                         เข้าสู่ระบบ
@@ -53,24 +50,45 @@
     <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-12 px-4">
         <div class="max-w-6xl mx-auto text-center">
             <h1 class="text-3xl md:text-5xl font-bold mb-3">ก้าวอย่างมั่นใจ ไปกับ <span class="text-amber-400">SHOP CNC</span></h1>
-            <p class="text-gray-300 text-base md:text-lg mb-6 max-w-2xl mx-auto">ศูนย์รวมรองเท้าผ้าใบ รองเท้าวิ่ง และรองเท้าแฟชั่น พร้อมระบบสมัครสมาชิกและจัดการสิทธิ์</p>
+            <p class="text-gray-300 text-base md:text-lg mb-6 max-w-2xl mx-auto">ศูนย์รวมรองเท้าผ้าใบ รองเท้าวิ่ง และรองเท้าแฟชั่น พร้อมระบบค้นหาและจัดการสิทธิ์</p>
             <div class="inline-flex flex-wrap justify-center gap-2 bg-slate-800/80 p-3 rounded-xl border border-slate-700 text-xs text-gray-300">
                 <span>💡 สมัครสมาชิกใหม่ได้ทันที หรือกด <b>"เข้าสู่ระบบ"</b> เพื่อทดลองสลับสิทธิ์ (Admin / Staff / Customer)</span>
             </div>
         </div>
     </header>
 
-    <!-- Filter & Products -->
+    <!-- Search, Filter & Products -->
     <section id="products" class="max-w-6xl mx-auto px-4 pt-10">
-        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+        <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center mb-6 gap-4">
             <h2 class="text-2xl font-bold text-slate-800">รายการสินค้า</h2>
-            <div class="flex flex-wrap gap-2">
-                <button onclick="filterProducts('all', this)" class="filter-btn bg-slate-900 text-white px-4 py-1.5 rounded-full text-sm font-medium">ทั้งหมด</button>
-                <button onclick="filterProducts('running', this)" class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-sm font-medium">รองเท้าวิ่ง</button>
-                <button onclick="filterProducts('casual', this)" class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-sm font-medium">ลำลอง/แฟชั่น</button>
+            
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <!-- ช่องค้นหารองเท้า -->
+                <div class="relative w-full sm:w-64">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 pointer-events-none">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </span>
+                    <input type="text" id="search-input" oninput="handleSearch()" placeholder="ค้นหารุ่นรองเท้า, รายละเอียด..." class="w-full pl-9 pr-8 py-1.5 bg-white border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-700 font-bold text-sm" title="ล้างคำค้นหา">
+                        &times;
+                    </button>
+                </div>
+
+                <!-- ปุ่มกรองหมวดหมู่ -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProducts('all', this)" class="filter-btn bg-slate-900 text-white px-4 py-1.5 rounded-full text-sm font-medium">ทั้งหมด</button>
+                    <button onclick="filterProducts('running', this)" class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-sm font-medium">รองเท้าวิ่ง</button>
+                    <button onclick="filterProducts('casual', this)" class="filter-btn bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-1.5 rounded-full text-sm font-medium">ลำลอง/แฟชั่น</button>
+                </div>
             </div>
         </div>
 
+        <!-- แสดงจำนวนผลลัพธ์เมื่อมีการค้นหา -->
+        <div id="search-status" class="hidden mb-4 text-sm text-gray-600"></div>
+
+        <!-- Product Grid -->
         <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 pb-16"></div>
     </section>
 
@@ -257,7 +275,6 @@
     </footer>
 
     <script>
-        // ข้อมูลเริ่มต้น (หากยังไม่เคยบันทึกใน LocalStorage)
         const defaultUsers = [
             { username: "admin", fullname: "ผู้ดูแลระบบหลัก", email: "admin@shopcnc.com", password: "1234", role: "admin" },
             { username: "staff", fullname: "พนักงานขาย 01", email: "staff@shopcnc.com", password: "1234", role: "staff" },
@@ -268,15 +285,17 @@
             { id: 1, name: "CNC Air Runner Pro", category: "running", price: 3290, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", desc: "น้ำหนักเบา ซัพพอร์ตแรงกระแทกดีเยี่ยม" },
             { id: 2, name: "CNC Urban Classic White", category: "casual", price: 2490, img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&q=80", desc: "ดีไซน์มินิมอล ใส่ได้กับทุกชุด" },
             { id: 3, name: "CNC Street High-Top", category: "casual", price: 2890, img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80", desc: "ทรงหุ้มข้อ สไตล์สตรีทสุดเท่" },
-            { id: 4, name: "CNC Marathon Speed", category: "running", price: 4190, img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80", desc: "แผ่นคาร์บอน ช่วยส่งแรงวิ่งทำความเร็ว" }
+            { id: 4, name: "CNC Marathon Speed", category: "running", price: 4190, img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80", desc: "แผ่นคาร์บอน ช่วยส่งแรงวิ่งทำความเร็ว" },
+            { id: 5, name: "CNC Retro Court", category: "casual", price: 2190, img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80", desc: "กลิ่นอายวินเทจยุค 90s นุ่มสบายเท้า" },
+            { id: 6, name: "CNC Trail Explorer", category: "running", price: 3590, img: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=600&q=80", desc: "พื้นยึดเกาะสูง ลุยได้ทุกสภาพพื้นผิว" }
         ];
 
-        // โหลดข้อมูลจาก LocalStorage
         let users = JSON.parse(localStorage.getItem('shop_cnc_users')) || defaultUsers;
         let products = JSON.parse(localStorage.getItem('shop_cnc_products')) || defaultProducts;
         let currentUser = JSON.parse(localStorage.getItem('shop_cnc_session')) || null;
         let cart = [];
         let currentFilter = 'all';
+        let searchQuery = '';
 
         function saveData() {
             localStorage.setItem('shop_cnc_users', JSON.stringify(users));
@@ -293,7 +312,6 @@
             }
         }
 
-        // อัปเดต UI ตามสถานะล็อกอินและสิทธิ์
         function updateAuthUI() {
             const badge = document.getElementById('role-badge');
             const btnAdmin = document.getElementById('btn-admin-panel');
@@ -325,10 +343,9 @@
                     btnAdmin.classList.add('hidden');
                 }
             }
-            renderProducts(currentFilter);
+            renderProducts();
         }
 
-        // จัดการ Modal เข้าสู่ระบบ / สมัครสมาชิก
         function openAuthModal(tab = 'login') {
             document.getElementById('auth-modal').classList.remove('hidden');
             switchAuthTab(tab);
@@ -355,7 +372,6 @@
             }
         }
 
-        // ระบบสมัครสมาชิกใหม่
         function handleRegister(e) {
             e.preventDefault();
             const fullname = document.getElementById('reg-fullname').value.trim();
@@ -364,26 +380,12 @@
             const password = document.getElementById('reg-password').value;
             const confirm = document.getElementById('reg-confirm').value;
 
-            if (password !== confirm) {
-                alert('รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน!');
-                return;
-            }
+            if (password !== confirm) return alert('รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน!');
+            if (users.some(u => u.username.toLowerCase() === username)) return alert('ชื่อผู้ใช้ (Username) นี้มีคนใช้งานแล้ว กรุณาใช้ชื่ออื่นครับ');
 
-            if (users.some(u => u.username.toLowerCase() === username)) {
-                alert('ชื่อผู้ใช้ (Username) นี้มีคนใช้งานแล้ว กรุณาใช้ชื่ออื่นครับ');
-                return;
-            }
-
-            const newUser = {
-                username: username,
-                fullname: fullname,
-                email: email,
-                password: password,
-                role: "customer" // สมาชิกใหม่ได้สิทธิ์ Customer อัตโนมัติ
-            };
-
+            const newUser = { username, fullname, email, password, role: "customer" };
             users.push(newUser);
-            currentUser = newUser; // ล็อกอินให้อัตโนมัติหลังสมัครเสร็จ
+            currentUser = newUser;
             saveData();
 
             e.target.reset();
@@ -392,17 +394,13 @@
             alert(`สมัครสมาชิกสำเร็จ! ยินดีต้อนรับคุณ ${fullname}`);
         }
 
-        // ระบบเข้าสู่ระบบ
         function handleLogin(e) {
             e.preventDefault();
             const uname = document.getElementById('login-username').value.trim().toLowerCase();
             const pass = document.getElementById('login-password').value;
 
             const found = users.find(u => u.username.toLowerCase() === uname && u.password === pass);
-            if (!found) {
-                alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง! (บัญชีทดสอบรหัสผ่านคือ 1234)');
-                return;
-            }
+            if (!found) return alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง! (บัญชีทดสอบรหัสผ่านคือ 1234)');
 
             currentUser = found;
             saveData();
@@ -426,12 +424,63 @@
             updateAuthUI();
         }
 
-        // แสดงรายการสินค้า
-        function renderProducts(filter = 'all') {
-            currentFilter = filter;
+        // ฟังก์ชันค้นหารองเท้า
+        function handleSearch() {
+            const input = document.getElementById('search-input');
+            searchQuery = input.value.trim().toLowerCase();
+            document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery === '');
+            renderProducts();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            searchQuery = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderProducts();
+        }
+
+        function filterProducts(category, btnElement) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-800');
+            });
+            btnElement.classList.remove('bg-gray-200', 'text-gray-800');
+            btnElement.classList.add('bg-slate-900', 'text-white');
+            renderProducts();
+        }
+
+        // แสดงรายการสินค้า (รองรับทั้งกรองหมวดหมู่และค้นหาพร้อมกัน)
+        function renderProducts() {
             const list = document.getElementById('product-list');
+            const statusBox = document.getElementById('search-status');
             list.innerHTML = '';
-            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            const filtered = products.filter(p => {
+                const matchCategory = currentFilter === 'all' || p.category === currentFilter;
+                const matchSearch = searchQuery === '' || 
+                                    p.name.toLowerCase().includes(searchQuery) || 
+                                    p.desc.toLowerCase().includes(searchQuery);
+                return matchCategory && matchSearch;
+            });
+
+            if (searchQuery !== '') {
+                statusBox.classList.remove('hidden');
+                statusBox.innerHTML = `ผลการค้นหาสำหรับ <b>"${document.getElementById('search-input').value}"</b> พบทั้งหมด <b>${filtered.length}</b> รายการ`;
+            } else {
+                statusBox.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-xl border border-gray-200">
+                        <p class="text-gray-500 text-lg mb-2">ไม่พบรองเท้าที่คุณค้นหา</p>
+                        <button onclick="clearSearch()" class="text-amber-600 hover:underline text-sm font-semibold">ล้างคำค้นหาทั้งหมด</button>
+                    </div>
+                `;
+                return;
+            }
             
             filtered.forEach(p => {
                 const adminDeleteBtn = (currentUser && currentUser.role === 'admin') 
@@ -460,16 +509,6 @@
                     </div>
                 `;
             });
-        }
-
-        function filterProducts(category, btnElement) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('bg-slate-900', 'text-white');
-                btn.classList.add('bg-gray-200', 'text-gray-800');
-            });
-            btnElement.classList.remove('bg-gray-200', 'text-gray-800');
-            btnElement.classList.add('bg-slate-900', 'text-white');
-            renderProducts(category);
         }
 
         // ระบบจัดการหลังบ้าน
@@ -563,7 +602,7 @@
             products.push({ id: Date.now(), name, category, price, desc, img });
             saveData();
             e.target.reset();
-            renderProducts(currentFilter);
+            renderProducts();
             renderAdminTables();
             alert('เพิ่มสินค้าใหม่เรียบร้อยแล้ว!');
         }
@@ -573,7 +612,7 @@
             if (confirm('ยืนยันการลบสินค้านี้?')) {
                 products = products.filter(p => p.id !== id);
                 saveData();
-                renderProducts(currentFilter);
+                renderProducts();
                 renderAdminTables();
             }
         }
@@ -598,7 +637,6 @@
             }
         }
 
-        // ระบบตะกร้าสินค้า
         function addToCart(id) {
             if (!currentUser) {
                 alert('กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนหยิบสินค้าใส่ตะกร้าครับ');
